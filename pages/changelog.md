@@ -3,6 +3,14 @@ Logs for the first and second versions are quite short because I do not remember
 
 ----------------------------------------
 
+### The biggest CSA refactoring so far
+<div class="change-date">Date: 2026-12-12</div>
+I've completed the biggest CSA refactoring. I've changed the architecture of the CSA from a messy pile of functions and code into a structured module-based block.
+
+The idea behind this descision is a structured list of single-file visitors. Each visitor has a `_check` function and a special structure-module. The structure must be returned as a pointer to the outside main-module which will register it as a visitor for a specific set of nodes and with an attention level.
+
+To further support this approach, I added a special `*.py` script that can generate a visitor with a specific name. Check it in the `src/csa` folder. Actually, there is not a single script - there are two scripts in these filders.
+
 ### Float logic and bugfixes
 <div class="change-date">Date: 2026-11-24</div>
 The compiler now understands float values! Just try it with `f64` and `f32`:
