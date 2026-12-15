@@ -3,6 +3,33 @@ Logs for the first and second versions are quite short because I do not remember
 
 ----------------------------------------
 
+### A new testing system for CSA
+<div class="change-date">Date: 2026-12-15</div>
+Actually, I was thinking about this idea a long time ago when I first time came to my work at ISP RAS. The idea was simple - change the testing system for CSA to track positions of warnings. Instead of relying only on raw output, I wanted to create a special track module. Now it has been done.
+
+How it looks like? The module works with raw code files in CPL, like the one below:
+
+```cpl
+start() {
+    i32 a = 1 / 0;
+}
+```
+
+But with one difference. It has special comments with the keywords:
+- emmited
+- not_emmited
+- contains
+
+These keywords say whether we expect a error or not:
+
+```cpl
+start() {
+    i32 a = 1 / 0; :/ CSA: emmited hir.division_by_zero /:
+}
+```
+
+The name of the error depends on a detector which is used. For the example the hir.division_by_zero was used.
+
 ### The biggest CSA refactoring so far
 <div class="change-date">Date: 2026-12-12</div>
 I've completed the biggest CSA refactoring. I've changed the architecture of the CSA from a messy pile of functions and code into a structured module-based block.
